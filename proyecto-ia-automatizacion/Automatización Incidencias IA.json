@@ -1,0 +1,69 @@
+{
+  "name": "Automatización Incidencias IA",
+  "nodes": [
+    {
+      "parameters": {
+        "jsCode": "const incidencia = $json.body.incidencia;\n\nlet prioridad = \"Media\";\n\nif (\n  incidencia.toLowerCase().includes(\"error\") ||\n  incidencia.toLowerCase().includes(\"no puede\")\n) {\n  prioridad = \"Alta\";\n}\n\nreturn [\n  {\n    json: {\n      incidencia: incidencia,\n      prioridad: prioridad,\n      resumen: \"Incidencia procesada automáticamente mediante flujo IA.\"\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ],
+      "id": "9c43c628-2911-45df-9781-415518569b32",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "incidencias",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -176,
+        0
+      ],
+      "id": "99fb824c-abb2-4eb9-9b30-6fbb517db043",
+      "name": "Webhook",
+      "webhookId": "7089da7a-cf90-42ce-a1b5-50eb20675228"
+    }
+  ],
+  "pinData": {
+    "Code in JavaScript": [
+      {
+        "json": {
+          "incidencia": "El usuario no puede emitir pólizas desde el portal y presenta error de acceso.",
+          "prioridad": "Alta",
+          "resumen": "Incidencia relacionada al acceso y emisión de pólizas."
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "cae94ad9-dfd3-403a-a1fc-c9fa9deb3a09",
+  "meta": {
+    "instanceId": "c69018a127c15fdd35fb670361f237e5cea76417ec02c04086453c1e45ead342"
+  },
+  "id": "6KQKK25MhPgyz0q7",
+  "tags": []
+}
